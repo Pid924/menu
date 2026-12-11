@@ -3,35 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>โปรเจกต์ของ Ping</title>
+<title>เมนู</title>
 <meta name="description" content="รวมเกมและโปรเจกต์ของ Ping กดเปิดเล่นได้ทันทีบนมือถือและคอม">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Sarabun:wght@400;600&display=swap">
 <style>
   *{box-sizing:border-box;min-width:0}
   body{margin:0;min-height:100vh;background:#0f1424;color:#eef0f6;font:16px/1.55 Sarabun,system-ui,sans-serif;overflow-x:clip}
-  header{padding:72px 20px 28px;text-align:center;background:radial-gradient(ellipse at top,#24345e,#0f1424 70%)}
-  h1{font:600 clamp(30px,7vw,48px)/1.1 Mitr,sans-serif;margin:0 0 10px}
-  header p{margin:0;color:#a7b0c8}
-  main{max-width:1100px;margin:0 auto;padding:8px 16px 48px;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+  .pm-btn{display:none!important}
+  main{max-width:1100px;margin:0 auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom));display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
   main a{display:flex;gap:14px;align-items:center;padding:18px;border-radius:16px;background:#182036;color:inherit;text-decoration:none;border:1px solid #243052;transition:transform .15s,background .15s}
   main a:hover,main a:focus-visible{background:#1f2a48;transform:translateY(-2px);outline:none}
   main a:focus-visible{box-shadow:0 0 0 3px #7cc4ff}
   .i{font-size:34px;flex:none;width:44px;text-align:center}
   .n{display:block;font:500 18px/1.3 Mitr,sans-serif}
   .d{display:block;color:#a7b0c8;font-size:14px}
-  footer{text-align:center;padding:0 16px 32px;color:#7d86a0;font-size:14px}
-  footer a{color:#a7b0c8}
   @media (prefers-reduced-motion:reduce){main a{transition:none}}
 </style>
 </head>
 <body>
-  <header>
-    <h1>โปรเจกต์ของ Ping</h1>
-    <p>กดการ์ดเพื่อเปิดเล่น หรือกดปุ่ม ☰ มุมขวาบนได้ทุกเมื่อ</p>
-  </header>
   <main id="list"></main>
-  <footer><a href="https://github.com/Pid924">ดูซอร์สโค้ดทั้งหมดบน GitHub</a></footer>
   <script src="projects-menu.js"></script>
   <script>
   {

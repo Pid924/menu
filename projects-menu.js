@@ -44,7 +44,7 @@
   .pm-panel{position:fixed;top:0;right:0;bottom:0;z-index:2147483645;width:min(360px,100vw);
     background:#14161e;color:#eef0f6;transform:translateX(100%);transition:transform .28s ease;
     overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
-    padding:72px 16px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box;
+    padding:64px 16px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box;
     font:15px/1.4 "Noto Sans Thai","Sarabun",system-ui,-apple-system,sans-serif}
   .pm-open .pm-panel{transform:none}
   .pm-panel h2{margin:0 0 4px 4px;font-size:20px}
@@ -72,7 +72,7 @@
     btn.type = 'button'; btn.setAttribute('aria-label', 'เปิดเมนูโปรเจกต์'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'pm-panel');
     var scrim = el('div', 'pm-scrim');
     var panel = el('nav', 'pm-panel'); panel.id = 'pm-panel'; panel.setAttribute('aria-label', 'โปรเจกต์ทั้งหมด');
-    var h = '<h2>โปรเจกต์ของ Ping</h2><p class="pm-sub">กดเพื่อเปิดเล่น/ดูโปรเจกต์อื่นๆ</p>';
+    var h = '';
     PROJECTS.forEach(function (g) {
       h += '<h3>' + esc(g.group) + '</h3>';
       g.items.forEach(function (p) {
