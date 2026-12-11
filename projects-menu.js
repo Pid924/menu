@@ -1,0 +1,107 @@
+/*!
+ * projects-menu.js — เมนูรวมโปรเจกต์ของ Pid924
+ * วิธีใช้: ใส่บรรทัดนี้ก่อน </body> ในหน้าไหนก็ได้
+ *   <script src="https://pid924.github.io/menu/projects-menu.js" defer></script>
+ * จะได้ปุ่ม ☰ มุมขวาบน กดแล้วเมนูเลื่อนออกมา (มือถือเต็มจอ, คอมเป็นแถบด้านข้าง)
+ * แก้รายการโปรเจกต์ได้ที่ PROJECTS ด้านล่าง
+ */
+(function () {
+  if (window.__pidProjectsMenu) return;
+  window.__pidProjectsMenu = true;
+
+  var BASE = 'https://pid924.github.io/';
+  var GH = 'https://github.com/Pid924/';
+  var PROJECTS = [
+    { group: 'เกม', items: [
+      { id: 'minefield', icon: '💣', name: 'สนามทุ่นระเบิด', desc: 'เกมหาทุ่นระเบิด' },
+      { id: 'GiftLoop', icon: '🎁', name: 'จับฉลาก', desc: 'สุ่มวงแลกของขวัญ ไม่มีใครได้ของตัวเอง' },
+      { id: 'MazeEscape3D', icon: '🧭', name: 'Maze Worm', desc: 'หาทางออกจากเขาวงกต 3D' },
+      { id: 'setzkasten', icon: '📚', name: 'Bookworm', desc: 'ต่อคำศัพท์ภาษาเยอรมันบนกระดานตัวอักษร' },
+      { id: 'TankArena3D', icon: '🛡️', name: 'Tank', desc: 'รถถังยิงกันในสนาม 3D' },
+      { id: 'SnakeWar', icon: '🐍', name: 'Snake War', desc: 'งูต่อสู้ เล่นกับคอมหรือ 2 คน' },
+      { id: 'maze-ops', icon: '🔫', name: 'Maze War', desc: 'ยิงมุมมองบุคคลที่หนึ่งในเขาวงกต' },
+      { id: 'speakgerman', icon: '🇩🇪', name: 'Practice German', desc: 'ฝึกพูดภาษาเยอรมัน B1' }
+    ]}
+  ];
+
+  window.PID_PROJECTS = PROJECTS; window.PID_BASE = BASE;
+  var here = (location.hostname.endsWith('github.io') ? location.pathname.split('/')[1] : '').toLowerCase();
+
+  var css = `
+  .pm-btn{position:fixed;top:12px;right:12px;z-index:2147483646;width:48px;height:48px;border:0;border-radius:14px;
+    background:rgba(20,22,30,.82);color:#fff;font:24px/1 system-ui,sans-serif;cursor:pointer;
+    box-shadow:0 4px 14px rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+  .pm-btn:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+  .pm-bars,.pm-bars:before,.pm-bars:after{display:block;width:22px;height:2.5px;border-radius:2px;background:#fff;position:relative;transition:.25s}
+  .pm-bars:before,.pm-bars:after{content:"";position:absolute;left:0}
+  .pm-bars:before{top:-7px}.pm-bars:after{top:7px}
+  .pm-open .pm-bars{background:transparent}
+  .pm-open .pm-bars:before{top:0;transform:rotate(45deg)}
+  .pm-open .pm-bars:after{top:0;transform:rotate(-45deg)}
+  .pm-scrim{position:fixed;inset:0;z-index:2147483644;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+  .pm-open .pm-scrim{opacity:1;pointer-events:auto}
+  .pm-panel{position:fixed;top:0;right:0;bottom:0;z-index:2147483645;width:min(360px,100vw);
+    background:#14161e;color:#eef0f6;transform:translateX(100%);transition:transform .28s ease;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    padding:72px 16px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box;
+    font:15px/1.4 "Noto Sans Thai","Sarabun",system-ui,-apple-system,sans-serif}
+  .pm-open .pm-panel{transform:none}
+  .pm-panel h2{margin:0 0 4px 4px;font-size:20px}
+  .pm-panel .pm-sub{margin:0 0 16px 4px;color:#9aa1b5;font-size:13px}
+  .pm-panel h3{margin:18px 4px 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7cc4ff}
+  .pm-panel a{display:flex;gap:12px;align-items:center;padding:10px 10px;border-radius:12px;color:inherit;text-decoration:none;min-height:48px}
+  .pm-panel a:hover,.pm-panel a:focus-visible{background:#222636;outline:none}
+  .pm-panel a.pm-here{background:#1e3350}
+  .pm-ico{font-size:24px;width:32px;text-align:center;flex:none}
+  .pm-t{display:block;font-weight:600}
+  .pm-d{display:block;color:#9aa1b5;font-size:13px}
+  .pm-tag{margin-left:auto;font-size:11px;color:#7cc4ff;flex:none}
+  .pm-foot{margin-top:20px;text-align:center}
+  .pm-foot a{display:inline-flex;min-height:0;color:#9aa1b5;font-size:13px}
+  @media (prefers-reduced-motion:reduce){.pm-panel,.pm-scrim,.pm-bars,.pm-bars:before,.pm-bars:after{transition:none}}
+  `;
+
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function build() {
+    var style = el('style'); style.textContent = css; document.head.appendChild(style);
+    var root = el('div', 'pm-root');
+    var btn = el('button', 'pm-btn', '<span class="pm-bars"></span>');
+    btn.type = 'button'; btn.setAttribute('aria-label', 'เปิดเมนูโปรเจกต์'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'pm-panel');
+    var scrim = el('div', 'pm-scrim');
+    var panel = el('nav', 'pm-panel'); panel.id = 'pm-panel'; panel.setAttribute('aria-label', 'โปรเจกต์ทั้งหมด');
+    var h = '<h2>โปรเจกต์ของ Ping</h2><p class="pm-sub">กดเพื่อเปิดเล่น/ดูโปรเจกต์อื่นๆ</p>';
+    PROJECTS.forEach(function (g) {
+      h += '<h3>' + esc(g.group) + '</h3>';
+      g.items.forEach(function (p) {
+        var url = p.url || (BASE + p.id + '/');
+        var isHere = p.id.toLowerCase() === here;
+        h += '<a href="' + esc(url) + '"' + (isHere ? ' class="pm-here" aria-current="page"' : '') + '>' +
+          '<span class="pm-ico">' + p.icon + '</span><span><span class="pm-t">' + esc(p.name) + '</span><span class="pm-d">' + esc(p.desc) + '</span></span>' +
+          (isHere ? '<span class="pm-tag">หน้านี้</span>' : '') + '</a>';
+      });
+    });
+    h += '<div class="pm-foot"><a href="' + GH + '">ดูทั้งหมดบน GitHub →</a></div>';
+    panel.innerHTML = h;
+    root.appendChild(scrim); root.appendChild(panel); root.appendChild(btn);
+    document.body.appendChild(root);
+
+    function set(open) {
+      root.classList.toggle('pm-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'ปิดเมนูโปรเจกต์' : 'เปิดเมนูโปรเจกต์');
+      if (open) { var a = panel.querySelector('a'); a && a.focus({ preventScroll: true }); }
+    }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(!root.classList.contains('pm-open')); });
+    scrim.addEventListener('click', function () { set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('pm-open')) { set(false); btn.focus(); } });
+    // กันไม่ให้การแตะในเมนูไปโดนเกมด้านหลัง
+    ['pointerdown', 'touchstart', 'mousedown', 'keydown'].forEach(function (t) {
+      root.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true });
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+})();
