@@ -17,7 +17,7 @@
       { id: 'GiftLoop', icon: '🎁', name: 'จับฉลาก', desc: 'สุ่มวงแลกของขวัญ ไม่มีใครได้ของตัวเอง' },
       { id: 'MazeEscape3D', icon: '🧭', name: 'Maze Worm', desc: 'หาทางออกจากเขาวงกต 3D' },
       { id: 'setzkasten', icon: '📚', name: 'Bookworm', desc: 'ต่อคำศัพท์ภาษาเยอรมันบนกระดานตัวอักษร' },
-      { id: 'TankArena3D', icon: '🛡️', name: 'Tank', desc: 'รถถังยิงกันในสนาม 3D' },
+      { id: 'TankArena3D', icon: '<svg viewBox="0 0 64 40" width="1.2em" height="0.75em" aria-hidden="true" style="vertical-align:middle"><rect x="22" y="8" width="38" height="4" rx="2" fill="#5d7a3a"/><path d="M16 6h18a4 4 0 0 1 4 4v8H12v-8a4 4 0 0 1 4-4z" fill="#7a9a4a"/><path d="M4 18h56l-4 8H8z" fill="#6b8a40"/><rect x="4" y="26" width="56" height="12" rx="6" fill="#3b4a2a"/><g fill="#9aa88a"><circle cx="12" cy="32" r="3.5"/><circle cx="22" cy="32" r="3.5"/><circle cx="32" cy="32" r="3.5"/><circle cx="42" cy="32" r="3.5"/><circle cx="52" cy="32" r="3.5"/></g></svg>', name: 'Tank', desc: 'รถถังยิงกันในสนาม 3D' },
       { id: 'SnakeWar', icon: '🐍', name: 'Snake War', desc: 'งูต่อสู้ เล่นกับคอมหรือ 2 คน' },
       { id: 'maze-ops', icon: '🔫', name: 'Maze War', desc: 'ยิงมุมมองบุคคลที่หนึ่งในเขาวงกต' },
       { id: 'speakgerman', icon: '🇩🇪', name: 'Practice German', desc: 'ฝึกพูดภาษาเยอรมัน B1 (โหมดวิดีโอ)', url: BASE + 'speakgerman/video/' },
