@@ -21,7 +21,7 @@
       { id: 'SnakeWar', icon: '🐍', name: 'Snake War', desc: 'งูต่อสู้ เล่นกับคอมหรือ 2 คน' },
       { id: 'maze-ops', icon: '🔫', name: 'Maze War', desc: 'ยิงมุมมองบุคคลที่หนึ่งในเขาวงกต' },
       { id: 'speakgerman', icon: '🇩🇪', name: 'Practice German', desc: 'ฝึกพูดภาษาเยอรมัน B1 (โหมดวิดีโอ)', url: BASE + 'speakgerman/video/' },
-      { id: 'speakenglishadventure', icon: '🔑', name: 'Practice English Adventure', desc: 'เกมนักสืบ ฝึกพูดภาษาอังกฤษ' }
+      { id: 'speakenglishadventure', icon: '🔍', name: 'Practice English Adventure', desc: 'เกมนักสืบ ฝึกพูดภาษาอังกฤษ' }
     ]}
   ];
 
