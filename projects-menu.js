@@ -20,7 +20,8 @@
       { id: 'TankArena3D', icon: '🛡️', name: 'Tank', desc: 'รถถังยิงกันในสนาม 3D' },
       { id: 'SnakeWar', icon: '🐍', name: 'Snake War', desc: 'งูต่อสู้ เล่นกับคอมหรือ 2 คน' },
       { id: 'maze-ops', icon: '🔫', name: 'Maze War', desc: 'ยิงมุมมองบุคคลที่หนึ่งในเขาวงกต' },
-      { id: 'speakgerman', icon: '🇩🇪', name: 'Practice German', desc: 'ฝึกพูดภาษาเยอรมัน B1' }
+      { id: 'speakgerman', icon: '🇩🇪', name: 'Practice German', desc: 'ฝึกพูดภาษาเยอรมัน B1' },
+      { id: 'speakenglishadventure', icon: '🔑', name: 'Practice English Adventure', desc: 'เกมนักสืบ ฝึกพูดภาษาอังกฤษ' }
     ]}
   ];
 
